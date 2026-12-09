@@ -47,4 +47,6 @@ useLenisScroll()
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
+  <!-- Ausserhalb des Layouts: gilt auch fuer Seiten ohne Layout (/links). -->
+  <CookieBanner />
 </template>

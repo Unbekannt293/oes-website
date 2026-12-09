@@ -113,5 +113,6 @@ export default defineEventHandler(async (event) => {
   if (fristFehler) console.error('[bestellung] Zahlungsfrist nicht gespeichert:', fristFehler.message)
 
   await bestellMailsSenden(event, id)
-  return { nummer, zahlungBis: frist }
+  // summeCent: Bestellwert fuer die Google-Ads-Conversion auf der Danke-Seite.
+  return { nummer, zahlungBis: frist, summeCent: korb.summeCent + lieferung.feeCents }
 })

@@ -16,5 +16,6 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: 'Zahlung nicht gefunden' })
   }
   const bezahlt = await zahlungAbschliessen(event, session)
-  return { nummer: session.metadata?.nummer ?? '', bezahlt, status: session.status }
+  // betragCent: Bestellwert fuer die Google-Ads-Conversion (ohne Kaution, die laeuft nicht ueber Stripe).
+  return { nummer: session.metadata?.nummer ?? '', bezahlt, status: session.status, betragCent: session.amount_total ?? 0 }
 })

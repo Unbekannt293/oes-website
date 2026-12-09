@@ -153,3 +153,12 @@ Offen (bewusst später, niedrige Priorität):
 - Verwaltung: Seiten mit eigenen Layout-Stilen (nur Louis sieht sie).
 - Restliche feste Farben in `PageHero` (Lichteffekte) und `#FFFFFF`.
 - Überschriften im Bewertungsdialog (`rd__h`) nutzen eigene Größen statt `.display`/`.label`.
+
+## 8. Cookies und Google Ads
+
+- Einwilligung nur über `useEinwilligung()` und den `CookieBanner` (ein `UiDialog`: mittig, Hintergrund abgedunkelt,
+  „Nur notwendige“ und „Alle akzeptieren“ gleich gestaltet, Ablehnen nie erschweren). Wieder öffnen: „Cookie-Einstellungen“ im Fußbereich.
+- Ohne Zustimmung wird nichts von Google geladen. Neue Dienste, die Cookies setzen,
+  erst in die Einwilligung und die Datenschutzerklärung (Abschnitt 10) aufnehmen.
+- Banner und Link erscheinen nur, wenn `NUXT_PUBLIC_GOOGLE_ADS_ID` gesetzt ist.
+- Conversions nur über `useGoogleAds().conversion(nummer, wertCent)`, gezählt auf `/bestellung/danke`.

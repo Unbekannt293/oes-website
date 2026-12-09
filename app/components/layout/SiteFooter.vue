@@ -2,6 +2,8 @@
 // Kontaktdaten zentral, damit sie nicht auf fuenf Seiten auseinanderlaufen.
 const contact = useContact()
 const year = new Date().getFullYear()
+// Einwilligung jederzeit aendern (nur wenn Google Ads aktiv ist).
+const { aktiv: cookiesAktiv, oeffnen: cookiesOeffnen } = useEinwilligung()
 </script>
 
 <template>
@@ -44,6 +46,7 @@ const year = new Date().getFullYear()
           <li><NuxtLink to="/datenschutz">Datenschutz</NuxtLink></li>
           <li><NuxtLink to="/agb">AGB</NuxtLink></li>
           <li><NuxtLink to="/widerruf">Widerrufsbelehrung</NuxtLink></li>
+          <li v-if="cookiesAktiv"><button type="button" class="ftr__knopf" @click="cookiesOeffnen">Cookie-Einstellungen</button></li>
         </ul>
       </nav>
     </div>
@@ -91,4 +94,6 @@ const year = new Date().getFullYear()
 .ftr__social { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); }
 .ftr__social a { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--c-text-muted); }
 .ftr__social a:hover { color: var(--c-gold); }
+.ftr__knopf { padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.ftr__knopf:hover { color: var(--c-gold); }
 </style>

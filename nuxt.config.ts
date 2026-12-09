@@ -72,6 +72,11 @@ export default defineNuxtConfig({
       // Online-Zahlung (Stripe) an der Kasse. Bis ein Konto eingerichtet ist,
       // nur Ueberweisung. Einschalten mit NUXT_PUBLIC_ONLINE_PAYMENT=true.
       onlinePayment: false,
+      // Google Ads Conversion-Messung (Louis, 06.12.2026). Leer = aus: dann
+      // gibt es weder Cookie-Banner noch Google-Tag. In Netlify:
+      // NUXT_PUBLIC_GOOGLE_ADS_ID (AW-...) und NUXT_PUBLIC_GOOGLE_ADS_LABEL.
+      googleAdsId: '',
+      googleAdsLabel: '',
     },
   },
 

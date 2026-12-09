@@ -6,7 +6,7 @@ import { firmaSchema, kontaktSchema, lieferadresseSchema, veranstaltungSchema } 
 import { ANLAESSE, type Anlass, layoutBild, type LayoutId, layoutFehler, layoutName } from '~~/shared/buchung'
 import { findPackage, LAYOUT_ADDON } from '~~/shared/catalog'
 import { formatPrice, tarif } from '~~/shared/pricing'
-import { FRIST, fristText } from '~~/shared/zahlungsfrist'
+import { FRIST } from '~~/shared/zahlungsfrist'
 
 // Kasse nach Louis' Brief: Adresse (daraus die Fahrtkosten), Kontakt mit
 // Firma und Anlass, Zahlungsart, dann Mietvertrag und Widerrufs-Zustimmung
@@ -20,10 +20,10 @@ const { lines, loaded, kaution, logo, subtotal, deposit, clear } = useCart()
 const config = useRuntimeConfig()
 const contact = useContact()
 
-/** Bestellnummer nach erfolgreicher Bestellung, oeffnet das Danke-Fenster. */
+/** Bestellnummer nach erfolgreicher Bestellung (verhindert den Ruecksprung zum Warenkorb). */
 const bestellt = ref<string | null>(null)
-const zahlungBis = ref<string | null>(null)
-const dankeDlg = ref<{ oeffnen: () => void } | null>(null)
+/** Uebergabe an /bestellung/danke, ohne Angaben in der Adresse. */
+const dankeUeberweisung = useState<{ nummer: string, zahlungBis?: string, summeCent?: number } | null>('danke-ueberweisung', () => null)
 
 // Leerer Korb (z. B. direkt aufgerufen): zurueck zum Warenkorb.
 // Leerer Warenkorb oder ein Termin, der schon begonnen hat: zurueck in den
@@ -196,7 +196,7 @@ async function bestellen() {
   if (!mietvertrag.value || ohneWiderruf) return
   status.value = 'sendet'
   try {
-    const r = await $fetch<{ nummer: string, url?: string, zahlungBis?: string }>('/api/bestellung', {
+    const r = await $fetch<{ nummer: string, url?: string, zahlungBis?: string, summeCent?: number }>('/api/bestellung', {
       method: 'POST',
       body: {
         adresse, kontakt, uebergabe: uebergabe.value, zahlungsart: zahlungsart.value, kaution: kaution.value, zeilen: zeilen.value,
@@ -217,11 +217,12 @@ async function bestellen() {
       window.location.href = r.url
       return
     }
+    // Ueberweisung: dieselbe Danke-Seite wie nach Stripe (Louis, 06.12.2026:
+    // eine feste Adresse fuer Google Ads).
     bestellt.value = r.nummer
-    nextTick(() => dankeDlg.value?.oeffnen())
-    zahlungBis.value = r.zahlungBis ?? null
-    status.value = 'idle'
+    dankeUeberweisung.value = { nummer: r.nummer, zahlungBis: r.zahlungBis, summeCent: r.summeCent }
     clear()
+    await navigateTo('/bestellung/danke')
   }
   catch (err) {
     const e = err as FetchError<{ data?: { tag?: string, fields?: Record<string, string[]> } }>
@@ -475,20 +476,6 @@ const a11y = (fehler: Record<string, string | undefined>, f: string) => ({
       @fertig="layoutsUebernehmen"
     />
 
-    <!-- Danke-Fenster nach der Bestellung (Louis' Brief). -->
-    <!-- Schliessen fuehrt zur Startseite: der Warenkorb ist dann leer. -->
-    <UiDialog ref="dankeDlg" breite="30rem" label="Bestellung abgeschickt" @zu="navigateTo('/')">
-      <UiErfolg titel="Danke für Ihre Bestellung!">
-        <p>Bestellnummer <strong>{{ bestellt }}</strong></p>
-        <p>
-          Sie erhalten gleich eine E-Mail mit den Zahlungsinformationen.
-          <template v-if="zahlungBis">Bitte überweisen Sie bis <strong>{{ fristText(zahlungBis) }}</strong>, so lange halten wir den Termin für Sie frei.</template>
-          Sobald Ihre Überweisung da ist, bekommen Sie die Buchungsbestätigung mit
-          Rechnung und unseren Mietbedingungen per E-Mail.
-        </p>
-        <template #aktion><UiButton to="/" variant="solid">Zur Startseite</UiButton></template>
-      </UiErfolg>
-    </UiDialog>
   </div>
   </div>
 </template>
