@@ -13,7 +13,7 @@ import type { Rechtstext } from './typ'
 
 export const DATENSCHUTZ: Rechtstext = {
   "titel": "Datenschutzerklärung",
-  "stand": "Stand: 6. Dezember 2026",
+  "stand": "Stand: 16. Dezember 2026",
   "abschnitte": [
     {
       "titel": "1. Verantwortlicher und Kontakt",
@@ -90,10 +90,10 @@ export const DATENSCHUTZ: Rechtstext = {
     {
       "titel": "10. Cookies, lokale Speicherung und Analyse",
       "absaetze": [
-        "Ohne Ihre Einwilligung setzen wir keine Marketing-, Webanalyse- oder Werbe-Trackingdienste ein und setzen keine Cookies für solche Zwecke. Im Speicher Ihres Browsers legen wir nur ab, was für den von Ihnen gewünschten Dienst unbedingt erforderlich ist: den Inhalt des Warenkorbs, ein für Fotolayouts hochgeladenes Logo, die gewählte Art der Kautionszahlung und Ihre Entscheidung zu Werbe-Cookies (lokaler Speicher) sowie während des Bestellvorgangs kurzzeitig Ihre Eingaben in der Kasse (Sitzungsspeicher), damit sie bei einem Abbruch der Online-Zahlung nicht verloren gehen. Diese Daten verlassen Ihr Gerät erst, wenn Sie eine Buchung absenden.",
+        "Ohne Ihre Einwilligung setzen wir keine Marketing-, Webanalyse- oder Werbe-Trackingdienste ein und setzen keine Cookies für solche Zwecke. Im Speicher Ihres Browsers legen wir nur ab, was für den von Ihnen gewünschten Dienst unbedingt erforderlich ist: den Inhalt des Warenkorbs, ein für Fotolayouts hochgeladenes Logo, die gewählte Art der Kautionszahlung und Ihre Entscheidung zu Werbe-Cookies (lokaler Speicher; nach 12 Monaten fragen wir erneut) sowie während des Bestellvorgangs kurzzeitig Ihre Eingaben in der Kasse (Sitzungsspeicher), damit sie bei einem Abbruch der Online-Zahlung nicht verloren gehen. Diese Daten verlassen Ihr Gerät erst, wenn Sie eine Buchung absenden.",
         "Rechtsgrundlage für diese Speicherung ist § 25 Abs. 2 Nr. 2 TDDDG, da sie für den ausdrücklich gewünschten Dienst unbedingt erforderlich ist. Bei einer Online-Zahlung werden Sie auf die Bezahlseite von Stripe weitergeleitet. Stripe setzt dort nach seiner eigenen Cookie-Richtlinie Cookies und ähnliche Technologien für Sicherheit und Betrugsprävention ein.",
-        "Google Ads Conversion-Messung: Nur wenn Sie im Cookie-Hinweis „Alle akzeptieren“ wählen, binden wir das Google-Tag (gtag.js) der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland, ein. Damit messen wir, ob ein Besuch über eine unserer Google-Anzeigen zu einer Bestellung geführt hat. Dafür setzt Google Cookies wie „_gcl_au“ (Speicherdauer bis zu 90 Tage) und erhält insbesondere Ihre IP-Adresse, Geräte- und Browserangaben, die aufgerufenen Seiten, die Kennung des Anzeigenklicks sowie bei einer Bestellung die Bestellnummer und den Bestellwert. Name, Anschrift oder E-Mail-Adresse übermitteln wir nicht. Personalisierte Werbung (Remarketing) nutzen wir nicht. Ohne Einwilligung wird von Google nichts geladen.",
-        "Rechtsgrundlage ist Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 Buchst. a DSGVO. Google kann Daten auch in den USA verarbeiten; Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft über „Cookie-Einstellungen“ am Ende jeder Seite widerrufen; dabei löschen wir die Google-Cookies in Ihrem Browser. Weitere Informationen: policies.google.com/privacy."
+        "Google Ads Conversion-Messung: Nur wenn Sie im Cookie-Hinweis „Alle akzeptieren“ wählen, binden wir das Google-Tag (gtag.js) der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland, ein. Damit messen wir, ob ein Besuch über eine unserer Google-Anzeigen zu einer Bestellung geführt hat. Dafür speichert Google in Ihrem Browser die Cookies „_gcl_au“ und, nach einem Klick auf eine Anzeige, „_gcl_aw“ (jeweils bis zu 90 Tage) sowie den Eintrag „_gcl_ls“ im lokalen Speicher und erhält insbesondere Ihre IP-Adresse, Geräte- und Browserangaben, die aufgerufenen Seiten (ohne Zahlungs- und Buchungskennungen in der Adresse), die Kennung des Anzeigenklicks sowie bei einer Bestellung die Bestellnummer und den Bestellwert. Name, Anschrift oder E-Mail-Adresse übermitteln wir nicht. Personalisierte Werbung (Remarketing) nutzen wir nicht. Ohne Einwilligung wird von Google nichts geladen.",
+        "Rechtsgrundlage ist Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 Buchst. a DSGVO. Google kann Daten auch in den USA verarbeiten; Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft über „Cookie-Einstellungen“ am Ende jeder Seite widerrufen; dabei löschen wir die Google-Cookies und den Google-Eintrag im lokalen Speicher Ihres Browsers. Weitere Informationen: policies.google.com/privacy."
       ]
     },
     {
@@ -134,7 +134,7 @@ export const DATENSCHUTZ: Rechtstext = {
       "titel": "16. Datensicherheit und Aktualisierung",
       "absaetze": [
         "Wir treffen angemessene technische und organisatorische Maßnahmen zum Schutz personenbezogener Daten, insbesondere gegen unbefugten Zugriff, Verlust und Veränderung. Die konkrete Ausgestaltung umfasst nach technischer Umsetzung unter anderem gesicherte Zugriffsrechte, verschlüsselte Übertragungen, getrennte Rollen und eine geregelte Löschung.",
-        "Stand: 6. Dezember 2026. Diese Fassung wurde an die einheitliche Kaution und die Dokumentation möglicher Schäden angepasst und um die Google Ads Conversion-Messung mit Einwilligung ergänzt. Änderungen tatsächlicher Dienste oder Datenflüsse erfordern eine erneute Prüfung."
+        "Stand: 16. Dezember 2026. Diese Fassung wurde an die einheitliche Kaution und die Dokumentation möglicher Schäden angepasst, um die Google Ads Conversion-Messung mit Einwilligung ergänzt und um genaue Angaben zu den dabei gespeicherten Einträgen erweitert. Änderungen tatsächlicher Dienste oder Datenflüsse erfordern eine erneute Prüfung."
       ]
     }
   ]

@@ -1,4 +1,4 @@
-import { EINWILLIGUNG_KEY, EINWILLIGUNG_VERSION, type Einwilligung } from '~/composables/useEinwilligung'
+import { EINWILLIGUNG_KEY, EINWILLIGUNG_MONATE, EINWILLIGUNG_VERSION, type Einwilligung } from '~/composables/useEinwilligung'
 
 /**
  * Google Ads Conversion-Messung (Louis, 06.12.2026), nur mit Einwilligung.
@@ -26,7 +26,10 @@ export default defineNuxtPlugin(() => {
     try {
       const e = JSON.parse(localStorage.getItem(EINWILLIGUNG_KEY) ?? 'null') as Einwilligung | null
       // Aeltere Version: neu fragen, weil sich der Zweck geaendert haben kann.
-      if (e && e.version === EINWILLIGUNG_VERSION) einwilligung.value = e
+      // Aelter als EINWILLIGUNG_MONATE: ebenfalls neu fragen.
+      const grenze = new Date()
+      grenze.setMonth(grenze.getMonth() - EINWILLIGUNG_MONATE)
+      if (e && e.version === EINWILLIGUNG_VERSION && new Date(e.datum) > grenze) einwilligung.value = e
     }
     catch { /* neu fragen */ }
     geladen.value = true
@@ -50,6 +53,8 @@ export default defineNuxtPlugin(() => {
       ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied', analytics_storage: 'denied',
     })
     window.gtag('js', new Date())
+    // Google bekommt die Adresse ohne Stripe-Sitzung und Buchungs-ID.
+    window.gtag('set', { page_location: adresseFuerGoogle() })
     window.gtag('config', googleAdsId)
     const s = document.createElement('script')
     s.async = true
@@ -60,9 +65,27 @@ export default defineNuxtPlugin(() => {
     wartend.value = []
   }
 
-  /** Widerruf: Google sagen, dass nichts mehr gespeichert werden darf, und die Cookies loeschen. */
+  /**
+   * Seitenadresse fuer Google ohne Stripe-Sitzung (?session_id= auf der
+   * Danke-Seite) und Buchungs-ID (?abgebrochen= in der Kasse). Die
+   * Klick-Kennung gclid bleibt drin, sonst zaehlt die Anzeige nicht.
+   */
+  function adresseFuerGoogle() {
+    const u = new URL(location.href)
+    for (const k of ['session_id', 'abgebrochen']) u.searchParams.delete(k)
+    return u.toString()
+  }
+  useRouter().afterEach(() => {
+    if (bereit.value) window.gtag?.('set', { page_location: adresseFuerGoogle() })
+  })
+
+  /** Widerruf: Google sagen, dass nichts mehr gespeichert werden darf, und Cookies und Speicher loeschen. */
   function widerrufen() {
     window.gtag?.('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied' })
+    try {
+      for (const k of Object.keys(localStorage)) if (k.startsWith('_gcl')) localStorage.removeItem(k)
+    }
+    catch { /* kein Speicher */ }
     const domain = location.hostname.replace(/^www\./, '')
     for (const name of document.cookie.split(';').map(c => c.split('=')[0]!.trim())) {
       if (!name.startsWith('_gcl') && !name.startsWith('_ga')) continue

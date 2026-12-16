@@ -9,6 +9,8 @@
  */
 export const EINWILLIGUNG_KEY = 'oes-einwilligung'
 export const EINWILLIGUNG_VERSION = 1
+/** Nach so vielen Monaten fragt der Banner neu (Zustimmung wie Ablehnung). */
+export const EINWILLIGUNG_MONATE = 12
 
 export interface Einwilligung { marketing: boolean, datum: string, version: number }
 

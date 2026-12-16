@@ -162,3 +162,6 @@ Offen (bewusst später, niedrige Priorität):
   erst in die Einwilligung und die Datenschutzerklärung (Abschnitt 10) aufnehmen.
 - Banner und Link erscheinen nur, wenn `NUXT_PUBLIC_GOOGLE_ADS_ID` gesetzt ist.
 - Conversions nur über `useGoogleAds().conversion(nummer, wertCent)`, gezählt auf `/bestellung/danke`.
+- Keine Kunden-, Zahlungs- oder Buchungsdaten in Adressen, die Google sieht. Neue Kennungen in der
+  Adresse (wie `session_id`, `abgebrochen`) in `adresseFuerGoogle()` im Google-Ads-Plugin herausfiltern.
+- Die Wahl gilt 12 Monate (`EINWILLIGUNG_MONATE`), danach fragt der Banner neu.
