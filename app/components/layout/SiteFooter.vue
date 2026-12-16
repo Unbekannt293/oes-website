@@ -46,6 +46,7 @@ const { aktiv: cookiesAktiv, oeffnen: cookiesOeffnen } = useEinwilligung()
           <li><NuxtLink to="/datenschutz">Datenschutz</NuxtLink></li>
           <li><NuxtLink to="/agb">AGB</NuxtLink></li>
           <li><NuxtLink to="/widerruf">Widerrufsbelehrung</NuxtLink></li>
+          <li><NuxtLink to="/vertrag-widerrufen">Vertrag widerrufen</NuxtLink></li>
           <li v-if="cookiesAktiv"><button type="button" class="ftr__knopf" @click="cookiesOeffnen">Cookie-Einstellungen</button></li>
         </ul>
       </nav>

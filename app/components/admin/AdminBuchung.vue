@@ -30,7 +30,9 @@ async function aendern(body: Record<string, unknown>, frage?: string) {
   fehler.value = ''
   laeuft.value = true
   try {
-    b.value = await api<AdminBuchungDaten>(`/api/admin/buchungen/${b.value.id}`, { method: 'PATCH', body })
+    const neu = await api<AdminBuchungDaten>(`/api/admin/buchungen/${b.value.id}`, { method: 'PATCH', body })
+    // Die Antwort enthaelt keine Widerrufe, die bekannten behalten.
+    b.value = { ...neu, widerrufe: neu.widerrufe ?? b.value.widerrufe }
   }
   catch (err) {
     fehler.value = (err as Error).message
@@ -73,6 +75,13 @@ watch(() => b.value.notiz, (n) => { notiz.value = n ?? '' })
       </div>
       <span class="ab__status">{{ STATUS[b.status] }}</span>
     </header>
+
+    <!-- Widerruf ueber die Website (/vertrag-widerrufen). Storniert wird nicht automatisch. -->
+    <UiHinweis v-for="w in b.widerrufe ?? []" :key="w.eingegangen_am" ton="info">
+      Widerruf über die Website am {{ new Date(w.eingegangen_am).toLocaleString('de-DE', { timeZone: 'Europe/Berlin', dateStyle: 'medium', timeStyle: 'short' }) }} Uhr.
+      {{ w.grund ? `Grund: ${w.grund}` : 'Ohne Grund.' }}
+      Prüfe Frist und Verbraucher, dann bei Bedarf stornieren.
+    </UiHinweis>
 
     <div class="ab__grid">
       <section>

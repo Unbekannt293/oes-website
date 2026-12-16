@@ -283,6 +283,20 @@ create table if not exists preise (
 );
 create unique index if not exists preise_dauerhaft on preise (schluessel) where gueltig_von is null;
 
+-- ---------- Widerrufe ----------
+-- Ueber die Seite /vertrag-widerrufen. Jeder Widerruf wird gespeichert, auch
+-- ohne passende Buchung (Tippfehler bei Nummer oder E-Mail): dann ist buchung_id null.
+create table if not exists widerrufe (
+  id              uuid primary key default gen_random_uuid(),
+  eingegangen_am  timestamptz not null default now(),
+  buchung_id      uuid references buchungen(id) on delete set null,
+  nummer          text not null check (char_length(nummer) between 1 and 40),
+  name            text not null check (char_length(name) between 2 and 120),
+  email           text not null check (char_length(email) between 3 and 160),
+  grund           text check (char_length(grund) <= 2000)
+);
+create index if not exists widerrufe_buchung on widerrufe (buchung_id);
+
 -- ============================================================
 -- Zugriff: nur der Server (Secret Key) darf lesen und schreiben.
 -- RLS an und keine Policies heisst: der oeffentliche Schluessel
@@ -294,6 +308,7 @@ alter table positionen enable row level security;
 alter table belegungen enable row level security;
 alter table bewertungen enable row level security;
 alter table preise      enable row level security;
+alter table widerrufe  enable row level security;
 
 revoke execute on function freie_geraete(text, date, date)          from public, anon, authenticated;
 revoke execute on function buchung_anlegen(jsonb, jsonb, jsonb)     from public, anon, authenticated;

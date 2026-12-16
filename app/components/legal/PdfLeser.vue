@@ -10,8 +10,8 @@ import type { Rechtstext } from '~~/shared/rechtstexte/typ'
 const { name, text } = defineProps<{ name: 'agb' | 'datenschutz' | 'widerruf', text: Rechtstext }>()
 
 const quelle = `/api/rechtstexte/${name}`
-const { data: karte } = await useFetch<{ seiten: { seite: number, oben: number }[], datei: string }>(`/api/rechtstexte/${name}/seiten`)
-const seitenAnzahl = computed(() => Math.max(1, ...(karte.value?.seiten.map(s => s.seite) ?? [1])))
+const { data: karte } = await useFetch<{ seiten: { seite: number, oben: number }[], anzahl: number, datei: string }>(`/api/rechtstexte/${name}/seiten`)
+const seitenAnzahl = computed(() => Math.max(1, karte.value?.anzahl ?? 0, ...(karte.value?.seiten.map(s => s.seite) ?? [1])))
 
 const seitenEl = ref<HTMLElement[]>([])
 const leser = ref<HTMLElement | null>(null)
@@ -87,7 +87,7 @@ function springe(i: number) {
       <details class="pl__toc" :open="inhaltOffen" @toggle="(e) => inhaltOffen = (e.target as HTMLDetailsElement).open">
         <summary class="label pl__toc-h">Inhalt</summary>
         <ol>
-          <li v-for="(a, i) in text.abschnitte" :key="a.titel">
+          <li v-for="(a, i) in text.abschnitte" :key="a.titel" :class="{ 'is-unter': a.unter }">
             <button type="button" @click="fehler ? null : springe(i)">
               <a v-if="fehler" :href="`#abschnitt-${i + 1}`">{{ a.titel }}</a>
               <template v-else>{{ a.titel }}</template>
@@ -135,6 +135,7 @@ function springe(i: number) {
 .pl__toc ol { list-style: none; padding: 0; display: grid; gap: 0.15rem; }
 .pl__toc button { text-align: left; width: 100%; padding: 0.3rem 0; color: var(--c-text-muted); line-height: 1.35; }
 .pl__toc button:hover { color: var(--c-gold); }
+.pl__toc .is-unter button { padding-left: var(--s-4); }
 .pl__toc a { color: inherit; }
 
 .pl__leser { display: grid; gap: var(--s-5); min-width: 0; max-width: 56rem; }

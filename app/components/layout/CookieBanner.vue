@@ -9,7 +9,8 @@
 const { bannerZeigen, speichern, spaeter, einwilligung } = useEinwilligung()
 const route = useRoute()
 // Datenschutz und Impressum muessen lesbar bleiben, ohne vorher zu waehlen.
-const OHNE = ['/datenschutz', '/impressum']
+// Widerruf (16.12.2026): der Dialog soll das Widerrufen nicht verdecken.
+const OHNE = ['/datenschutz', '/impressum', '/widerruf', '/vertrag-widerrufen']
 const zeigen = computed(() => bannerZeigen.value && !route.path.startsWith('/admin') && !OHNE.includes(route.path))
 const dlg = ref<{ oeffnen: () => void, schliessen: () => void } | null>(null)
 

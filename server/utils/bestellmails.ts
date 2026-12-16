@@ -198,7 +198,8 @@ export async function buchungBestaetigen(event: H3Event, buchungId: string) {
         : 'vielen Dank für Ihre Buchung! Hiermit bestätigen wir Ihre Buchung verbindlich. Ihre Rechnung finden Sie als PDF im Anhang.\n\n')
       + `Ihre Buchung im Überblick:\n${uebersicht(b, true)}\n\n`
       + (privat
-        ? 'Unsere Mietbedingungen, die für diese Buchung gelten, und die Widerrufsbelehrung mit Muster-Formular finden Sie ebenfalls als PDF im Anhang.\n'
+        ? 'Unsere Mietbedingungen, die für diese Buchung gelten, und die Widerrufsbelehrung mit Muster-Formular finden Sie ebenfalls als PDF im Anhang. '
+          + `Einen Widerruf können Sie auch online erklären: https://${FIRMA.web}/vertrag-widerrufen\n`
         : 'Unsere Mietbedingungen, die für diese Buchung gelten, finden Sie ebenfalls als PDF im Anhang.\n')
       + (b.uebergabe === 'abholung'
         ? 'Wegen der Abholzeit melden wir uns rechtzeitig vor Ihrem Termin.\n\n'

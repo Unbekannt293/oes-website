@@ -6,6 +6,7 @@
  * eingesetzt (ging beim PDF verloren) samt Fussnote, und "Fotobox" zu
  * "Fotobox bzw. Soundbox", weil auch Soundboxen gebucht werden.
  * Zeilenumbrueche (\n) stehen in Seite und PDF als neue Zeile.
+ * 16.12.2026: Satz zur Widerrufsfunktion auf der Website ergaenzt (Lukas, Louis freigeben lassen).
  */
 import { FIRMA } from '../firma'
 import type { Rechtstext } from './typ'
@@ -22,6 +23,7 @@ export const WIDERRUF: Rechtstext = {
         'Um Ihr Widerrufsrecht auszuüben, müssen Sie uns',
         `${FIRMA.inhaber}\n${FIRMA.name}\n${FIRMA.strasse}\n${FIRMA.plz} ${FIRMA.ort}\nE-Mail: ${FIRMA.email}\nTelefon: ${FIRMA.telefon}`,
         'mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.',
+        `Sie können den Widerruf auch über die Funktion „Vertrag widerrufen“ auf unserer Website erklären (${FIRMA.web}/vertrag-widerrufen). Den Eingang bestätigen wir Ihnen unverzüglich per E-Mail.`,
         'Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.',
       ],
     },

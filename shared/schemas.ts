@@ -131,3 +131,20 @@ export const freigabeSchema = z.object({
   id: z.uuid(),
   t: z.uuid(),
 })
+
+/**
+ * Widerruf ueber die Website (/vertrag-widerrufen, 16.12.2026). Der Grund ist
+ * freiwillig: ein Widerruf braucht keine Begruendung. Keine Einwilligung
+ * noetig, die Verarbeitung ist gesetzlich vorgegeben.
+ */
+export const widerrufSchema = z.object({
+  name: z.string().trim().min(2, 'Bitte Ihren Namen angeben').max(120),
+  email: z.email('Bitte die E-Mail-Adresse Ihrer Bestellung angeben').max(160),
+  nummer: z.string().trim().min(4, 'Bitte die Bestellnummer angeben').max(40),
+  grund: z.string().trim().max(2000).optional(),
+  /** Honeypot und Zeitfalle wie beim Kontaktformular. */
+  website: z.string().max(200).optional(),
+  ausfuellzeit: z.number().int().nonnegative().optional(),
+})
+
+export type WiderrufInput = z.infer<typeof widerrufSchema>

@@ -1,18 +1,14 @@
 /**
- * Allgemeine Mietbedingungen (AGB): Text von Louis (OES_AGB´S.docx, Stand 18.10.2026), am 04.11.2026 an die
- * gebaute Seite angeglichen. Eine Quelle fuer die Seite /agb und das PDF
- * im Mailanhang (server/utils/rechtstexte-pdf.ts).
- * Angeglichen: Bestellknopf heisst wie auf der Seite "Zahlungspflichtig
- * bestellen" (Louis' Brief), Paketnamen wie im Katalog (Basic, Classic,
- * Premium, Premium Plus, Deluxe), § 6 (2) Zahlungsfrist statt "keine
- * Reservierung vor Zahlung" (so arbeitet die Seite, shared/zahlungsfrist.ts).
- * Vor dem Go-live juristisch pruefen lassen.
+ * Allgemeine Mietbedingungen (AGB): Text von Louis, unveraendert uebernommen aus
+ * OES_AGB_2026-12-16.pdf (Stand 16.12.2026). Eine Quelle fuer die Seite /agb und
+ * das PDF im Mailanhang (server/utils/rechtstexte-pdf.ts).
+ * Aenderungen am Text nur in Absprache mit Louis.
  */
 import type { Rechtstext } from './typ'
 
 export const AGB: Rechtstext = {
   "titel": "Allgemeine Mietbedingungen (AGB)",
-  "stand": "Stand: 4. November 2026",
+  "stand": "Stand: 16. Dezember 2026",
   "abschnitte": [
     {
       "titel": "§ 1 Anbieter, Geltungsbereich und Vertragspartner",
@@ -26,14 +22,14 @@ export const AGB: Rechtstext = {
       "titel": "§ 2 Buchungsberechtigung, Verbraucher und Unternehmen",
       "absaetze": [
         "(1) Verträge über das Online-Buchungssystem können nur Personen abschließen, die mindestens 18 Jahre alt und geschäftsfähig sind. Bei Buchungen für Unternehmen handelt die bestellende Person im Namen des angegebenen Unternehmens, soweit sie hierzu bevollmächtigt ist.",
-        "(2) Verbraucher ist jede natürliche Person, die überwiegend zu privaten Zwecken handelt; Unternehmer ist jede natürliche oder juristische Person oder rechtsfähige Personengesellschaft, die bei Vertragsschluss in Ausübung ihrer gewerblichen oder selbstständigen beruflichen Tätigkeit handelt."
+        "(2) Verbraucher ist jede natürliche Person, die ein Rechtsgeschäft zu Zwecken abschließt, die überwiegend weder ihrer gewerblichen noch ihrer selbstständigen beruflichen Tätigkeit zugerechnet werden können. Unternehmer ist eine natürliche oder juristische Person oder rechtsfähige Personengesellschaft, die bei Vertragsschluss in Ausübung ihrer gewerblichen oder selbstständigen beruflichen Tätigkeit handelt."
       ]
     },
     {
       "titel": "§ 3 Mietgegenstände, Pakete und Leistungsbeschreibung",
       "absaetze": [
         "(1) Art, Anzahl, genauer Leistungsumfang und Zubehör der vermieteten Gegenstände ergeben sich ausschließlich aus den vor Abgabe der Bestellung angezeigten Produktangaben und der individuellen Buchungsbestätigung.",
-        "(2) Die Fotobox-Pakete unterscheiden sich insbesondere in der Anzahl enthaltener Ausdrucke: „Basic“ ohne Ausdrucke (digitale Bilder/Online-Galerie gemäß Angebot), „Classic“ mit 150, „Premium“ mit 300, „Premium Plus“ mit 500 und „Deluxe“ mit 700 Ausdrucken. Maßgeblich bleibt die konkrete Buchungsbestätigung.",
+        "(2) Die Fotobox-Pakete unterscheiden sich insbesondere in der Anzahl enthaltener Ausdrucke, den digitalen Leistungen und dem gegebenenfalls gebuchten Zubehör. Maßgeblich sind der vor Abgabe der Bestellung konkret ausgewiesene Leistungsumfang und die Buchungsbestätigung.",
         "(3) Bei Soundboks-Buchungen richten sich Anzahl der Lautsprecher, Akkus, Ladegeräte und sonstiges Zubehör nach der Buchung. Zusätzliche Dekoration oder andere optionale Leistungen sind nur enthalten, wenn sie ausdrücklich gebucht und bestätigt wurden.",
         "(4) Sämtliche Mietgegenstände bleiben Eigentum von OES."
       ]
@@ -50,17 +46,17 @@ export const AGB: Rechtstext = {
       "titel": "§ 5 Vertragsschluss und automatische Buchungsbestätigung",
       "absaetze": [
         "(1) Durch Anklicken der eindeutig mit „Zahlungspflichtig bestellen“ bezeichneten Bestellschaltfläche gibt der Kunde ein verbindliches Vertragsangebot ab.",
-        "(2) Bei Online-Buchungen kommt der Mietvertrag erst zustande, wenn OES nach bestätigter Zahlung beziehungsweise festgestelltem Eingang einer Banküberweisung die Verfügbarkeit erneut geprüft und eine ausdrückliche Buchungsbestätigung per E-Mail versandt hat. Vor dieser Bestätigung besteht keine verbindliche Geräte- oder Terminreservierung. Bei Buchungen über Kleinanzeigen oder andere Kanäle kann ein Vertrag schon durch übereinstimmende Nachrichten zustande kommen; die jeweils wirksam einbezogenen Mietbedingungen gelten ab Vertragsschluss.",
-        "(3) Eine Bestelleingangsbestätigung oder die bloße Zahlungsanweisung ist keine Vertragsannahme. Falls zwischen Bestellung und Zahlungsfeststellung die Geräte anderweitig vergeben wurden oder OES die Buchung nicht annimmt, wird der Kunde darüber informiert; bereits eingegangene Zahlungen werden unverzüglich zurückgezahlt.",
+        "(2) Bei Online-Zahlung kommt der Mietvertrag mit der ausdrücklichen Buchungsbestätigung von OES per E-Mail nach erfolgreicher Zahlungsbestätigung und Verfügbarkeitsprüfung zustande. Der Termin wird im Buchungssystem verbindlich gebucht. Bei Wahl der Banküberweisung wird der Termin ab Bestellung bis zum Ablauf der mitgeteilten Zahlungsfrist im System für den Kunden gesperrt. Der Mietvertrag kommt in diesem Fall mit der ausdrücklichen Buchungsbestätigung nach festgestelltem Zahlungseingang zustande. Bei Buchungen über Kleinanzeigen oder andere Kanäle kann ein Vertrag bereits durch übereinstimmende Nachrichten zustande kommen; diese Mietbedingungen gelten, soweit sie wirksam einbezogen wurden.",
+        "(3) Eine bloße Bestelleingangsbestätigung oder Zahlungsanweisung ist keine Vertragsannahme. Wird die Buchung nicht angenommen, informiert OES den Kunden und erstattet bereits geleistete Zahlungen unverzüglich.",
         "(4) Nach Vertragsschluss erhält der Mieter auf einem dauerhaften Datenträger, insbesondere per E-Mail, die individuellen Buchungsdaten und die zum Vertragsschluss geltenden Mietbedingungen. Die Vertragssprache ist Deutsch. Das bei Übergabe vor Ort unterzeichnete Miet- und Übergabedokument bestätigt bei bereits bestehendem Fernabsatzvertrag die vereinbarten Daten und dokumentiert Inventar und Zustand, ohne automatisch neue oder widersprechende Vertragsbedingungen einzuführen. Erfolgt der Vertragsschluss erstmals vor Ort, gilt die dort getroffene Vereinbarung."
       ]
     },
     {
       "titel": "§ 6 Zahlungsarten und Banküberweisung",
       "absaetze": [
-        "(1) Im Checkout angebotene Zahlungsarten sind die dort freigeschalteten Verfahren, insbesondere PayPal sowie Zahlung per Banküberweisung und gegebenenfalls weitere über Stripe angebundene Zahlungsmethoden. Die konkreten Zahlungsanbieter und verfügbaren Verfahren werden vor Abgabe der Bestellung genannt. Für die technische Abwicklung gelten ergänzend die einschlägigen Bestimmungen des jeweils gewählten Zahlungsdienstleisters.",
-        "(2) Bei Wahl der Banküberweisung erhält der Kunde die Zahlungsinformationen. Mit der Bestellung hält OES den gewünschten Termin unverbindlich bis zum Ablauf der Zahlungsfrist frei. Die Zahlungsfrist beträgt fünf Tage ab Bestellung, bei Veranstaltungen, die weniger als 14 Tage nach der Bestellung beginnen, zwei Tage, und endet spätestens am Tag vor Mietbeginn; das genaue Datum steht in der Eingangsbestätigung. Geht die Zahlung nicht innerhalb der Frist ein, kann OES die Vormerkung ohne Kosten für den Kunden aufheben; der Kunde wird darüber per E-Mail informiert. Nach festgestelltem Zahlungseingang wird die Verfügbarkeit erneut geprüft; nur bei positiver Prüfung versendet OES eine verbindliche Buchungsbestätigung. Anderenfalls erhält der Kunde den gezahlten Betrag unverzüglich zurück.",
-        "(3) Bei online abgeschlossenen Buchungen ist der Mietpreis auf die im Checkout gewählte Weise zu zahlen. Eine bei Übergabe fällige Kaution kann dort bar, per PayPal oder per Echtzeitüberweisung hinterlegt werden. Die Übergabe erfolgt erst nach festgestelltem Eingang der vereinbarten Kaution."
+        "(1) Der gesamte vereinbarte Mietpreis ist bei der Buchung zu entrichten; eine Anzahlung oder spätere Restzahlung des Mietpreises ist nicht vorgesehen. Bei Banküberweisung gilt die nach Absatz 2 angegebene Zahlungsfrist. Die im Checkout tatsächlich verfügbaren Zahlungsarten werden vor Abgabe der Bestellung angezeigt. Dazu können insbesondere Karten, Apple Pay, PayPal, Klarna, Link, Amazon Pay, EPS, Satispay, Bancontact und MB WAY über Stripe sowie Banküberweisung gehören. Die Auswahl kann abhängig von Land, Gerät und Voraussetzungen des Zahlungsanbieters variieren.",
+        "(2) Bei Wahl der Banküberweisung erhält der Kunde die Zahlungsinformationen und eine konkrete Zahlungsfrist. OES hält den gewünschten Termin bis zu deren Ablauf im System frei. Die reguläre Zahlungsfrist beträgt fünf Kalendertage ab Bestellung. Bei kurzfristigen Buchungen kann eine kürzere, vor Abgabe der Bestellung mitgeteilte Frist gelten; bei einer Buchung am Tag vor Mietbeginn kann die Zahlung noch am Buchungstag fällig sein. Maßgeblich ist die konkret mitgeteilte Frist. Geht die Zahlung nicht fristgerecht ein, kann OES die Vormerkung aufheben und den Termin erneut anbieten; der Kunde wird darüber informiert. Zahlungen für nicht angenommene Buchungen werden unverzüglich erstattet.",
+        "(3) Die Kaution ist vom Mietpreis getrennt und kann wahlweise bei der Buchung oder spätestens bei Übergabe hinterlegt werden. Bei Übergabe werden Bargeld, PayPal und Echtzeitüberweisung akzeptiert. Die Übergabe erfolgt erst nach Eingang der vereinbarten Kaution."
       ]
     },
     {
@@ -75,25 +71,12 @@ export const AGB: Rechtstext = {
       "titel": "§ 8 Einheitliche Sicherheitskaution (250 €)",
       "absaetze": [
         "(1) Bei jeder Vermietung erhebt OES unabhängig von Gesamtmietpreis, Geräteanzahl oder Gerätekombination eine einheitliche rückzahlbare Sicherheitskaution von 250,00 €.",
-        "(2) Die Kaution wird dem Mietpreis stets gesondert ausgewiesen; sie ist kein Entgelt für die Vermietung. Sie ist spätestens vor der Übergabe in der vereinbarten Weise vollständig zu hinterlegen.",
-        "(3) Es gilt für alle angebotenen Einzelgeräte und Gerätekombinationen ausnahmslos derselbe Kautionsbetrag von 250,00 €.",
+        "(2) Die Kaution wird gesondert vom Mietpreis ausgewiesen; sie ist kein Entgelt für die Vermietung. Sie ist spätestens vor der Übergabe in der vereinbarten Weise vollständig zu hinterlegen.",
+        "(3) Es gilt für alle angebotenen Einzelgeräte und Gerätekombinationen derselbe Kautionsbetrag von 250,00 € je Buchung.",
         "(4) Der Mieter kann die Kaution wahlweise zusammen mit der Buchung online entrichten oder bei Übergabe leisten. Bei Übergabe werden Bargeld, PayPal und Echtzeitüberweisung akzeptiert. Ein nur ausgelöster, aber noch nicht gutgeschriebener Überweisungsauftrag gilt nicht als Zahlung. Der Eingang wird bei Übergabe dokumentiert.",
         "(5) Die Kaution sichert ausschließlich berechtigte Ansprüche von OES wegen vom Mieter zu vertretender Beschädigungen, Verluste, fehlender Gegenstände oder sonstiger fälliger Forderungen aus dem Mietverhältnis. Sie begrenzt eine gesetzlich bestehende Haftung nicht.",
-        "(6) Nach vollständiger Rückgabe und angemessener Überprüfung wird die Kaution, soweit keine berechtigten Gegenansprüche bestehen, unverzüglich zurückgezahlt. Die Rückzahlung erfolgt nach Vereinbarung insbesondere per Echtzeitüberweisung auf ein vom Mieter benanntes Konto. Zurückbehaltungen werden nachvollziehbar begründet und abgerechnet. Die Kaution begrenzt die gesetzlichen Haftungsansprüche nicht."
-      ],
-      "tabelle": {
-        "kopf": [
-          "Mietgegenstand / Kombination",
-          "Kaution je Buchung"
-        ],
-        "zeilen": [
-          [
-            "Alle Fotobox- und Soundboks-Mieten, Einzelgeräte und Kombinationen",
-            "250,00 €"
-          ]
-        ]
-      },
-      "tabelleNach": 3
+        "(6) Nach vollständiger Rückgabe beziehungsweise Abholung und unmittelbarer Prüfung veranlasst OES die Rückzahlung unverzüglich, soweit keine berechtigten Gegenansprüche bestehen. Die Gutschrift kann je nach Zahlungsweg später erfolgen. Die Rückzahlung erfolgt über den vereinbarten Zahlungsweg. Etwaige Zurückbehaltungen werden auf den zur Sicherung begründeter Ansprüche erforderlichen Betrag beschränkt, nachvollziehbar begründet und abgerechnet; der nicht benötigte Teil wird unverzüglich erstattet."
+      ]
     },
     {
       "titel": "§ 9 Mietzeitraum, Lieferung und Übergabeart",
@@ -114,7 +97,7 @@ export const AGB: Rechtstext = {
       "titel": "§ 11 Pflichten von OES und Funktionsfähigkeit",
       "absaetze": [
         "(1) OES stellt die vereinbarten Geräte im vertragsgemäßen Zustand zur Verfügung und übernimmt die zugesagten Liefer- und Aufbauleistungen.",
-        "(2) Sind gebuchte Geräte nicht verfügbar oder fallen sie aus, wird der Mieter unverzüglich informiert. Eine alternative gleichwertige Leistung wird nur im Einvernehmen vereinbart; gesetzliche Erstattungs-, Minderungs- und Schadensersatzrechte bleiben unberührt."
+        "(2) Sind gebuchte Geräte nicht verfügbar oder fallen sie aus, wird der Mieter unverzüglich informiert. Eine alternative gleichwertige Leistung wird nur im Einvernehmen vereinbart; gesetzliche Erstattungs-, Minderungs-und Schadensersatzrechte bleiben unberührt."
       ]
     },
     {
@@ -194,57 +177,33 @@ export const AGB: Rechtstext = {
     {
       "titel": "§ 22 Versicherung",
       "absaetze": [
-        "(1) OES unterhält eine Betriebshaftpflicht- und eine Geräteversicherung. Ein bestimmter Leistungsumfang zugunsten des Mieters oder ein Wegfall gesetzlicher Haftungsansprüche wird damit nicht zugesichert.",
+        "(1) OES unterhält eine Betriebshaftpflichtversicherung im Rahmen der vereinbarten Versicherungsbedingungen. Eine gesonderte Geräteversicherung besteht nicht. Ein bestimmter Leistungsumfang zugunsten des Mieters oder ein Wegfall gesetzlicher Haftungsansprüche wird damit nicht zugesichert.",
         "(2) Der Mieter kann selbst prüfen, ob eine private oder betriebliche Haftpflichtversicherung Schäden an gemieteten Sachen abdeckt. Eine solche Versicherung ist nicht allgemein Voraussetzung der Buchung."
       ]
     },
     {
       "titel": "§ 23 Fotoaufnahmen, Galerie und Datenschutz",
       "absaetze": [
-        "(1) Bei Fotobox-Vermietungen werden je nach gebuchter Leistung Fotos aufgenommen, verarbeitet, gegebenenfalls gedruckt und als Online-Galerie bereitgestellt. Technische Anbieter und Verarbeitungsvorgänge werden in der gesonderten Datenschutzerklärung beschrieben.",
-        "(2) OES löscht aktive Fotodateien grundsätzlich spätestens 30 Tage nach Ende der Veranstaltung aus der eigenen Fotoverwaltung und der von OES administrierten Online-Galerie, soweit nicht für konkrete Aufnahmen eine andere rechtlich zulässige Verarbeitung vereinbart ist. Technische Backups von Dienstleistern können anderen Löschzyklen unterliegen; Details ergeben sich aus der Datenschutzerklärung. Es besteht kein Anspruch auf dauerhaftes Speichern der Bilder.",
-        "(3) Eine Veröffentlichung von Fotos zu Werbezwecken durch OES erfolgt nur bei Vorliegen sämtlicher hierfür erforderlicher Rechte und Einwilligungen. Die bloße Buchung ist keine pauschale Veröffentlichungseinwilligung sämtlicher abgebildeter Personen."
+        "(1) Bei Fotobox-Vermietungen werden je nach gebuchter Leistung Fotos aufgenommen, verarbeitet, gegebenenfalls gedruckt und als Online-Galerie bereitgestellt. Der Veranstalter erhält den Zugangslink. Veranstaltungsgäste können über einen QR-Code an der Fotobox auf die Galerie zugreifen. Ein zusätzlicher Passwortschutz wird auf Wunsch eingerichtet. Ohne Passwort können auch Personen mit einem weitergegebenen Link die Galerie aufrufen. Der Mieter soll Zugangslinks nur an die vorgesehenen Empfänger weitergeben. Technische Anbieter und Verarbeitungsvorgänge werden in der gesonderten Datenschutzerklärung beschrieben.",
+        "(2) OES löscht die aktiven Veranstaltungsbilder spätestens 30 Tage nach Veranstaltungsende von den eigenen Speichermedien und aus der von OES administrierten Online-Galerie, soweit nicht für konkrete Aufnahmen eine andere rechtlich zulässige Verarbeitung erforderlich oder vereinbart ist. Technische Sicherungskopien bei Dienstleistern können abweichenden Löschzyklen unterliegen. Die Kunden und Gäste können die gewünschten Bilder innerhalb der Bereitstellungsdauer herunterladen und selbst sichern. Ein Fotoversand per E-Mail direkt über die Fotobox wird nicht angeboten.",
+        "(3) Eine Veröffentlichung von Fotos zu Werbezwecken durch OES erfolgt nur bei Vorliegen sämtlicher hierfür erforderlicher Rechte und wirksamer Einwilligungen der betroffenen Personen beziehungsweise ihrer gesetzlichen Vertreter, soweit erforderlich. Die Buchung ist keine pauschale Veröffentlichungseinwilligung sämtlicher abgebildeter Personen.",
+        "(4) OES und der Mieter beachten die jeweils auf sie anwendbaren Datenschutzpflichten. Die bestimmungsgemäße Nutzung der Fotobox durch Gäste ist freiwillig. Der Mieter unterstützt OES dabei, die Veranstaltungsgäste vor der Aufnahme über die Fotoverarbeitung und den Zugang zur Galerie zu informieren, und gibt Zugangslinks nur an die vorgesehenen Empfänger weiter. Die gesetzlichen Informations- und Schutzpflichten von OES bleiben unberührt. Soweit bei einer gewerblichen Veranstaltung eine Auftragsverarbeitung oder gemeinsame Verantwortlichkeit vorliegt, werden die erforderlichen datenschutzrechtlichen Vereinbarungen gesondert getroffen."
       ]
     },
     {
       "titel": "§ 24 Stornierung vor Mietbeginn",
       "absaetze": [
-        "(1) Der Mieter kann vor Mietbeginn in Textform, insbesondere per E-Mail, stornieren. Eine telefonische Mitteilung kann zusätzlich entgegengenommen werden; zur Nachweisbarkeit wird eine schriftliche Bestätigung empfohlen. Maßgeblich für die Frist ist der Zugang der Erklärung bei OES.",
-        "(2) Für die vertraglich eingeräumte Stornierung sind die nachfolgenden Pauschalen bezogen auf den vereinbarten Gesamtmietpreis einschließlich Lieferkosten und Sonderleistungen, jedoch ohne die rückzahlbare Kaution, vorgesehen:",
-        "(3) Dem Mieter bleibt ausdrücklich der Nachweis gestattet, dass OES kein oder ein wesentlich geringerer Schaden entstanden ist. Ersparte Aufwendungen und Vorteile durch eine anderweitige Vermietung werden nach den gesetzlichen Vorschriften berücksichtigt. Bereits bezahlte Beträge werden mit berechtigten Ansprüchen verrechnet und verbleibende Guthaben erstattet. Zwingende gesetzliche Widerrufs-, Kündigungs- und Mängelrechte bleiben unberührt."
-      ],
-      "tabelle": {
-        "kopf": [
-          "Zeitpunkt des Stornozugangs",
-          "Vorgesehene Pauschale"
-        ],
-        "zeilen": [
-          [
-            "30 oder mehr Kalendertage vor Mietbeginn",
-            "0 %"
-          ],
-          [
-            "29 bis 14 Kalendertage vorher",
-            "30 %"
-          ],
-          [
-            "13 bis 7 Kalendertage vorher",
-            "50 %"
-          ],
-          [
-            "Weniger als 7 Kalendertage vorher",
-            "80 %"
-          ]
-        ]
-      },
-      "tabelleNach": 2
+        "(1) Der Mieter kann vor Mietbeginn insbesondere per E-Mail stornieren. Eine telefonische Mitteilung ist ebenfalls möglich; zur Nachweisbarkeit wird eine Bestätigung in Textform empfohlen. Maßgeblich ist der Zugang der Erklärung bei OES.",
+        "(2) Für die vertraglich eingeräumte Stornierung gelten folgende Pauschalen bezogen auf den vereinbarten Gesamtmietpreis einschließlich vereinbarter Liefer- und Sonderleistungen, jedoch ohne rückzahlbare Kaution:\n• 30 oder mehr Kalendertage vor Mietbeginn: 0 %\n• 29 bis 14 Kalendertage vor Mietbeginn: 30 %\n• 13 bis 7 Kalendertage vor Mietbeginn: 50 %\n• Weniger als 7 Kalendertage vor Mietbeginn: 80 %",
+        "(3) Dem Mieter bleibt ausdrücklich der Nachweis gestattet, dass OES kein oder ein geringerer Schaden entstanden ist. Ersparte Aufwendungen, insbesondere nicht angefallene Liefer- und Verbrauchskosten, sowie Vorteile aus anderweitiger Vermietung werden bei der Berechnung berücksichtigt. Die Pauschale wird entsprechend reduziert. Bereits bezahlte Beträge werden mit berechtigten Ansprüchen verrechnet und verbleibende Guthaben unverzüglich erstattet. Die Kaution wird zurückgezahlt, soweit keine sonstigen berechtigten Ansprüche bestehen. Zwingende gesetzliche Widerrufs-, Kündigungs- und Mängelrechte bleiben unberührt."
+      ]
     },
     {
       "titel": "§ 25 Gesetzliches Widerrufsrecht",
       "absaetze": [
         "(1) Bei Fernabsatzverträgen mit Verbrauchern besteht grundsätzlich ein gesetzliches Widerrufsrecht, sofern keine gesetzliche Ausnahme greift. Die Ausnahme des § 312g Abs. 2 Nr. 9 BGB kann bestimmte termingebundene Dienstleistungen im Zusammenhang mit Freizeitbetätigungen erfassen. Ob sie für eine konkrete Fotobox-, Soundboks- oder Kombibuchung einschlägig ist, richtet sich nach deren tatsächlichem Leistungsinhalt und ist nicht allein durch einen Veranstaltungstermin geklärt.",
         "(2) OES informiert Verbraucher vor Abgabe ihrer Buchung gesondert über das Bestehen oder Nichtbestehen des gesetzlichen Widerrufsrechts. Soweit das Recht besteht, erhalten Verbraucher eine passende Widerrufsbelehrung und ein Muster-Widerrufsformular. Zusätzlich wird während der gesetzlichen Widerrufsfrist eine Widerrufsfunktion nach § 356a BGB über die Website bereitgestellt; der Widerruf kann daneben nach den gesetzlichen Vorschriften etwa per E-Mail oder Brief erklärt werden.",
-        "(3) Ein wirksamer gesetzlicher Widerruf ist keine vertragliche Stornierung; die Pauschalen aus § 24 gelten dafür nicht."
+        "(3) Ein wirksamer gesetzlicher Widerruf ist keine vertragliche Stornierung; die Pauschalen aus § 24 gelten dafür nicht. Dies gilt ebenso für einen wirksam ausgeübten, ausdrücklich eingeräumten vertraglichen Widerruf nach Maßgabe der hierzu getroffenen Vereinbarung."
       ]
     },
     {

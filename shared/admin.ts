@@ -17,6 +17,8 @@ export interface AdminBuchungDaten {
   kundenart?: 'privat' | 'firma', firma?: string | null, ust_id?: string | null
   anlass?: string | null, anlass_text?: string | null, layouts?: string[], logo_pfad?: string | null
   widerruf_zustimmung_am?: string | null
+  /** Nach Migration 2026-12-16-widerrufe.sql: Widerrufe ueber die Website. */
+  widerrufe?: { eingegangen_am: string, grund: string | null }[]
   positionen: { name: string, detail: string | null, menge: number, einzelpreis_cent: number }[]
 }
 

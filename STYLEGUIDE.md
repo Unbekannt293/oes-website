@@ -88,7 +88,7 @@ Kartenfarben automatisch. Keine eigenen `rgb(255 255 255 / x)`-Werte.
 | `DateCalendar` | Datumswahl. |
 | `LayoutWahl` / `LayoutDialog` | Fotolayouts (im Buchungskasten und als Nachholen an der Kasse). |
 | `Review*` | Alles zu Bewertungen (Sterne, Karte, Formular, Dialog). |
-| `PdfLeser` | Rechtstexte (AGB, Datenschutz, Widerruf): PDF-Ansicht, Inhaltsverzeichnis, Download. |
+| `PdfLeser` | Rechtstexte (AGB, Datenschutz, Widerruf): PDF-Ansicht, Inhaltsverzeichnis, Download. Texte in `shared/rechtstexte/` (Format `typ.ts`): Unterabschnitte mit `unter: true`, Tabellen mit beliebig vielen Spalten (`breiten` fürs PDF), Aufzählungen mit `\n• ` im Absatz. |
 
 ---
 
@@ -166,3 +166,4 @@ Offen (bewusst später, niedrige Priorität):
   Adresse (wie `session_id`, `abgebrochen`) in `adresseBereinigen()` im Google-Ads-Plugin aufnehmen
   (es nimmt sie aus der Adresszeile; `page_location` allein reicht nicht, Google liest die Adresszeile).
 - Die Wahl gilt 12 Monate (`EINWILLIGUNG_MONATE`), danach fragt der Banner neu.
+- Kein Cookie-Dialog auf Datenschutz, Impressum, Widerrufsbelehrung und `/vertrag-widerrufen` (`OHNE` im `CookieBanner`).
