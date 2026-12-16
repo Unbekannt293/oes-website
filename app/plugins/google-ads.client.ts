@@ -53,8 +53,9 @@ export default defineNuxtPlugin(() => {
       ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied', analytics_storage: 'denied',
     })
     window.gtag('js', new Date())
-    // Google bekommt die Adresse ohne Stripe-Sitzung und Buchungs-ID.
-    window.gtag('set', { page_location: adresseFuerGoogle() })
+    // Google liest die Adresse selbst aus der Adresszeile (page_location
+    // ignoriert es bei echter ID, getestet 16.12.2026), also vorher bereinigen.
+    adresseBereinigen()
     window.gtag('config', googleAdsId)
     const s = document.createElement('script')
     s.async = true
@@ -66,17 +67,19 @@ export default defineNuxtPlugin(() => {
   }
 
   /**
-   * Seitenadresse fuer Google ohne Stripe-Sitzung (?session_id= auf der
-   * Danke-Seite) und Buchungs-ID (?abgebrochen= in der Kasse). Die
-   * Klick-Kennung gclid bleibt drin, sonst zaehlt die Anzeige nicht.
+   * Stripe-Sitzung (?session_id= auf der Danke-Seite) und Buchungs-ID
+   * (?abgebrochen= in der Kasse) aus der Adresszeile nehmen, damit Google
+   * sie nicht sieht. Die Seiten lesen sie vorher aus dem Router, der davon
+   * nichts merkt. Die Klick-Kennung gclid bleibt, sonst zaehlt die Anzeige nicht.
    */
-  function adresseFuerGoogle() {
+  function adresseBereinigen() {
     const u = new URL(location.href)
+    const vorher = u.search
     for (const k of ['session_id', 'abgebrochen']) u.searchParams.delete(k)
-    return u.toString()
+    if (u.search !== vorher) history.replaceState(history.state, '', u)
   }
   useRouter().afterEach(() => {
-    if (bereit.value) window.gtag?.('set', { page_location: adresseFuerGoogle() })
+    if (bereit.value) adresseBereinigen()
   })
 
   /** Widerruf: Google sagen, dass nichts mehr gespeichert werden darf, und Cookies und Speicher loeschen. */
